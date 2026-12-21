@@ -131,12 +131,12 @@ public final class VisualEffectRenderer {
                 if (client.currentScreen instanceof net.minecraft.client.gui.screen.ChatScreen) {
                     context.fill(0, h - 42, w / 2, h - 40, withAlpha(color, 180));
                 }
-                case "music_hud" -> {
-                    int baseY = h - 54;
-                    for (int i = 0; i < 24; i++) {
-                        int height = 3 + (int) (Math.abs(Math.sin(phase * 2.0 + i * 0.55)) * 18);
-                        context.fill(14 + i * 4, baseY - height, 17 + i * 4, baseY, withAlpha(color, 150));
-                    }
+            }
+            case "music_hud" -> {
+                int baseY = h - 54;
+                for (int i = 0; i < 24; i++) {
+                    int height = 3 + (int) (Math.abs(Math.sin(phase * 2.0 + i * 0.55)) * 18);
+                    context.fill(14 + i * 4, baseY - height, 17 + i * 4, baseY, withAlpha(color, 150));
                 }
             }
             case "tab_animations" -> {
