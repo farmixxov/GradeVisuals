@@ -6,7 +6,9 @@ import com.grage.visuals.hud.SnapGuides;
 import com.grage.visuals.render.FontRenderer;
 import com.grage.visuals.render.Render2D;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
@@ -39,7 +41,9 @@ public final class HudEditorScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
     }
 
-    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    @Override public boolean mouseClicked(Click click, boolean isDoubleClick) {
+        double mouseX = click.x(), mouseY = click.y();
+        int button = click.button();
         for (int i = GrageVisualsClient.hud().elements().size() - 1; i >= 0; i--) {
             HudElement element = GrageVisualsClient.hud().elements().get(i);
             if (mouseX < element.x() || mouseY < element.y() || mouseX > element.x() + element.width()
@@ -57,7 +61,9 @@ public final class HudEditorScreen extends Screen {
         return true;
     }
 
-    @Override public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    @Override public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+        double mouseX = click.x(), mouseY = click.y();
+        int button = click.button();
         if (selected != null && button == 0 && !selected.locked()) {
             double x = snap.alignX(mouseX - dragX, selected.width(), width);
             double y = snap.alignY(mouseY - dragY, selected.height(), height);
@@ -65,7 +71,7 @@ public final class HudEditorScreen extends Screen {
             selected.tick(1.0 / 60.0);
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(click, deltaX, deltaY);
     }
 
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
@@ -75,7 +81,8 @@ public final class HudEditorScreen extends Screen {
         return true;
     }
 
-    @Override public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    @Override public boolean keyPressed(KeyInput input) {
+        int keyCode = input.key();
         if (keyCode == GLFW.GLFW_KEY_ESCAPE) { close(); return true; }
         if (selected != null && keyCode == GLFW.GLFW_KEY_L) {
             selected.setLocked(!selected.locked());
@@ -92,7 +99,7 @@ public final class HudEditorScreen extends Screen {
             GrageVisualsClient.config().save();
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 
     @Override public void close() {

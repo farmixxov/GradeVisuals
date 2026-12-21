@@ -56,12 +56,12 @@ public final class HudElement {
         int alpha = (int) (opacity * (visible ? 230 : 105));
         int bg = (alpha << 24) | 0x00111722;
         var matrices = context.getMatrices();
-        matrices.push();
-        matrices.translate(x, y, 0.0F);
-        matrices.scale((float) scale, (float) scale, 1.0F);
+        matrices.pushMatrix();
+        matrices.translate((float) x, (float) y);
+        matrices.scale((float) scale, (float) scale);
         contentWidth = Math.max(label.length() * 6 + 16, FontRenderer.width(content) + 16);
         Render2D.rounded(context, 0, 0, contentWidth, 24, 6, bg);
         FontRenderer.draw(context, content, 8, 8, (Math.min(255, alpha + 25) << 24) | 0x00F2F3F8);
-        matrices.pop();
+        matrices.popMatrix();
     }
 }

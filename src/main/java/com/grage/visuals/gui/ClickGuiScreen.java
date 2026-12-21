@@ -11,7 +11,10 @@ import com.grage.visuals.render.Theme;
 import com.grage.visuals.settings.Setting;
 import com.grage.visuals.settings.SettingSlider;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
@@ -125,7 +128,10 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean isDoubleClick) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
         int px = (width - PANEL_WIDTH) / 2;
         int py = (height - PANEL_HEIGHT) / 2;
         int categoryY = py + 71;
@@ -183,26 +189,29 @@ public final class ClickGuiScreen extends Screen {
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, isDoubleClick);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+        double mouseX = click.x();
+        int button = click.button();
         if (button == 0 && draggedSlider != null) {
             int px = (width - PANEL_WIDTH) / 2;
             SettingWidgets.setSliderPosition(draggedSlider, mouseX, px + CONTENT_X + 386, 72);
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(click, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(Click click) {
+        int button = click.button();
         if (button == 0 && draggedSlider != null) {
             draggedSlider = null;
             GrageVisualsClient.config().save();
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(click);
     }
 
     @Override
@@ -213,18 +222,20 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean charTyped(char chr, int modifiers) {
+    public boolean charTyped(CharInput input) {
+        char chr = (char) input.codepoint();
         if (capturingModule != null) return true;
         if (searchFocused && !Character.isISOControl(chr) && query.length() < 48) {
             query += chr;
             scrollTarget = 0;
             return true;
         }
-        return super.charTyped(chr, modifiers);
+        return super.charTyped(input);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
+        int keyCode = input.key();
         if (capturingModule != null) {
             capturingModule.keybind(keyCode == GLFW.GLFW_KEY_ESCAPE ? -1 : keyCode);
             capturingModule = null;
@@ -239,7 +250,7 @@ public final class ClickGuiScreen extends Screen {
             query = query.substring(0, query.length() - 1);
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 
     @Override public void close() {

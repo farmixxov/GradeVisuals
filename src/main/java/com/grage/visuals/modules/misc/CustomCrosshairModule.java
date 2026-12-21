@@ -13,7 +13,7 @@ public final class CustomCrosshairModule extends Module {
     public CustomCrosshairModule() {
         super("custom_crosshair", "Custom Crosshair", "Reticle style and size", Category.MISC);
     }
-    @Override public void renderHud(DrawContext context, MinecraftClient client) {
+    public void renderHud(DrawContext context, MinecraftClient client) {
         if (client.options.getPerspective().isFirstPerson() == false) return;
         int cx = client.getWindow().getScaledWidth() / 2;
         int cy = client.getWindow().getScaledHeight() / 2;
