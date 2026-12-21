@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set GRADLE_VERSION=8.14.3
+set GRADLE_VERSION=9.2.1
 set BASE_DIR=%~dp0
 set DIST_DIR=%USERPROFILE%\.gradle\wrapper\dists\gragevisuals-gradle-%GRADLE_VERSION%
 set GRADLE=%DIST_DIR%\gradle-%GRADLE_VERSION%\bin\gradle.bat

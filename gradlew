@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-GRADLE_VERSION=8.14.3
+GRADLE_VERSION=9.2.1
 BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 DIST_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}/wrapper/dists/gragevisuals-gradle-${GRADLE_VERSION}"
 GRADLE="$DIST_DIR/gradle-${GRADLE_VERSION}/bin/gradle"
