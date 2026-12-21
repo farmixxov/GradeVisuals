@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "gragevisuals",
+  "version": "${version}",
+  "name": "GrageVisuals",
+  "description": "Client-side visual customization, HUD and interface tools.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.grage.visuals.GrageVisualsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.7"
+  }
+}
